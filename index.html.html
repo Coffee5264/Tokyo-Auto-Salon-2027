@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFCF6" />
+  <title>Tokyo Auto Salon 2027 &amp; JDM Roadtrip 旅遊手冊</title>
+  <!-- 載入 Google Fonts Huninn 粉圓體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" />
+  <style>
+    /* 日系繪本風設計變數：和紙白底、3px 墨灰粗線框、平塗無漸層、硬邊陰影 */
+    :root {
+      --paper: #FFFCF6;
+      --ink: #3E3A39;
+      --pink: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --green: #B9DAA5;
+      --muted: #7A736B;
+      --line: 3px solid var(--ink);
+      --round: 24px;
+      --shadow: 4px 4px 0 var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Huninn', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* 頂端固定選單 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--paper);
+      border-bottom: var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background-color: var(--yellow);
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 1rem;
+    }
+
+    .navlinks {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 4px 2px;
+      scrollbar-width: none;
+    }
+
+    .navlinks::-webkit-scrollbar {
+      display: none;
+    }
+
+    .navlinks a {
+      padding: 4px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      background-color: var(--paper);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .navlinks a:hover {
+      background-color: var(--yellow);
+      box-shadow: 2px 2px 0 var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* 通用區塊與卡片 */
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 0;
+    }
+
+    .card {
+      background-color: var(--paper);
+      border: var(--line);
+      border-radius: var(--round);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* 膠囊標籤 */
+    .pill {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 2px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--blue);
+    }
+
+    .pill.pink { background-color: var(--pink); }
+    .pill.yellow { background-color: var(--yellow); }
+    .pill.green { background-color: var(--green); }
+
+    /* 首頁主視覺 */
+    .hero {
+      padding: 28px 0 18px;
+    }
+
+    .hero-card {
+      background-color: var(--paper);
+      border: var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .hero-img-wrap {
+      width: 100%;
+      border: var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background-color: #FFFDF8;
+    }
+
+    .hero-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .hero-fallback {
+      display: none;
+      padding: 40px 20px;
+      background-color: #FFF9EE;
+      text-align: center;
+    }
+
+    .hero-fallback.show {
+      display: block;
+    }
+
+    .hero-fallback code {
+      display: inline-block;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-weight: 700;
+      margin: 4px 2px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      margin-top: 18px;
+      background-color: var(--green);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 3px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 10px 0 6px;
+      font-size: clamp(1.45rem, 4.2vw, 2.3rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero h1 .sub-title {
+      display: block;
+      font-size: 0.65em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-date {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 8px 0 14px;
+    }
+
+    .countdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .countdown-card {
+      border: var(--line);
+      border-radius: 24px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .countdown-card.batch1 { background-color: #EEF7FB; }
+    .countdown-card.batch2 { background-color: #FFF7E2; }
+
+    .countdown-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .countdown-meta {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .countdown-boxes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .countdown-box {
+      background-color: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .countdown-box strong {
+      display: block;
+      font-size: clamp(1.35rem, 3.2vw, 1.9rem);
+      line-height: 1.1;
+    }
+
+    .countdown-box span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: var(--line);
+      border-radius: 18px;
+      padding: 8px 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .countdown-pill.batch1 { background-color: var(--yellow); }
+    .countdown-pill.batch2 { background-color: var(--blue); }
+
+    .countdown-pill strong {
+      font-size: 1.45rem;
+      line-height: 1;
+    }
+
+    /* 航班卡片 */
+    .flight-card.a { background-color: #F4FAFC; }
+    .flight-card.b { background-color: #FFF6F4; }
+
+    .flight-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .flight-top h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .flight-meta {
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-top: 2px dashed #CFC7BC;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+
+    .airport {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .airport small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .plane-line {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .plane-line::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 2px dashed #9D958C;
+      z-index: 0;
+    }
+
+    .plane-line span {
+      position: relative;
+      background-color: #F4FAFC;
+      padding: 0 8px;
+    }
+
+    .flight-card.b .plane-line span {
+      background-color: #FFF6F4;
+    }
+
+    /* 天氣小站（重點升級） */
+    .weather-card {
+      background-color: #F4FAFC;
+    }
+
+    .weather-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .weather-city {
+      border: var(--line);
+      border-radius: 99px;
+      background-color: var(--paper);
+      padding: 6px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .weather-city.active {
+      background-color: var(--blue);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .weather-tile {
+      background-color: var(--paper);
+      border: var(--line);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .weather-tile.feels-highlight {
+      background-color: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .weather-tile small {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .weather-tile.feels-highlight small {
+      color: var(--ink);
+    }
+
+    .weather-tile strong {
+      display: block;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin: 2px 0;
+    }
+
+    .weather-tile span {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .weather-status {
+      margin: 12px 0 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .weather-days {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .weather-day {
+      background-color: var(--paper);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 0.78rem;
+    }
+
+    .weather-day .w-date {
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .weather-day b {
+      display: block;
+      margin: 2px 0;
+      font-size: 0.82rem;
+    }
+
+    .weather-day .w-feels {
+      display: inline-block;
+      margin-top: 3px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background-color: var(--yellow);
+      border: 1.5px solid var(--ink);
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .weather-day span {
+      display: block;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* 每日行程日期切換與時間軸 */
+    .day-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      min-width: 92px;
+      border: var(--line);
+      border-radius: 16px;
+      background-color: var(--paper);
+      padding: 8px 14px;
+      text-align: center;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .day-tab strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .day-tab small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .day-tab.active {
+      background-color: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: translateY(-3px);
+    }
+
+    .day-panel {
+      display: none;
+    }
+
+    .day-panel.active {
+      display: block;
+      animation: bounceIn 0.36s ease both;
+    }
+
+    .day-summary {
+      background-color: #FFF7E6;
+      border: var(--line);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      border-left: 3px dashed #C7BEB2;
+    }
+
+    .event {
+      position: relative;
+      margin-bottom: 14px;
+      background-color: var(--paper);
+      border: var(--line);
+      border-radius: 18px;
+      padding: 13px 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 50%;
+      background-color: var(--yellow);
+    }
+
+    .event h3 {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .event .time {
+      display: inline-block;
+      margin-right: 8px;
+      padding: 0 8px;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .event p {
+      margin: 4px 0;
+      font-size: 0.92rem;
+      color: #5C554F;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 1px 10px;
+      background-color: var(--blue);
+    }
+
+    .tag.car { background-color: var(--yellow); }
+    .tag.walk { background-color: var(--green); }
+    .tag.food { background-color: var(--pink); }
+
+    .must {
+      display: inline-block;
+      background-color: var(--pink);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 0 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .note {
+      background-color: #FFF7E6;
+      border: 2.5px dashed var(--ink);
+      border-radius: 16px;
+      padding: 12px 15px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* 住宿卡片 */
+    .stay {
+      background-color: #F4FAFC;
+    }
+
+    .stay h3 {
+      margin: 10px 0 6px;
+      font-size: 1.2rem;
+    }
+
+    .people {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .maplink {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .event .maplink {
+      margin-top: 8px;
+      margin-bottom: 4px;
+      padding: 2px 10px;
+      background-color: #FFF7E6;
+      border-radius: 10px;
+      border-bottom: 2.5px solid var(--ink);
+      font-size: 0.82rem;
+      box-shadow: none;
+    }
+
+    .event .maplink:hover {
+      background-color: var(--yellow);
+    }
+    /* 清單與進度條 */
+    .progress {
+      height: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 99px;
+      overflow: hidden;
+      background-color: #FFF;
+      margin: 8px 0;
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background-color: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .todo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      background-color: #FFF;
+      border: 2px solid #D9D0C5;
+      border-radius: 13px;
+      cursor: pointer;
+    }
+
+    .check input[type="checkbox"] {
+      accent-color: #5E8C5A;
+      width: 19px;
+      height: 19px;
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check input[type="checkbox"]:checked + span {
+      text-decoration: line-through;
+      color: #9A938B;
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 34px 16px 46px;
+      border-top: var(--line);
+      background-color: var(--paper);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* 動畫 */
+    .gentle-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    .bob {
+      animation: bob 3.4s ease-in-out infinite;
+      transform-origin: 50% 70%;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      65% { transform: translateY(-3px) scale(1.01); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    .bounce-refresh {
+      animation: bounceIn 0.32s ease both;
+    }
+
+    /* 手機響應式 */
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 0 10px;
+        gap: 6px;
+      }
+
+      .navlinks {
+        width: 100%;
+      }
+
+      .grid-2,
+      .countdown-grid,
+      .todo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .weather-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .weather-days {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      h2 {
+        font-size: 1.45rem;
+      }
+    }
+
+    /* 支援減少動態效果 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂端固定選單 -->
+  <header>
+    <div class="wrap nav">
+      <a href="#home" class="brand">
+        <span class="brand-badge">🚗</span>
+        <span>東京小旅行 2027</span>
+      </a>
+      <nav class="navlinks" aria-label="主要選單">
+        <a href="#home">首頁</a>
+        <a href="#flights">航班</a>
+        <a href="#weather">天氣</a>
+        <a href="#schedule">每日行程</a>
+        <a href="#stays">住宿</a>
+        <a href="#todos">待辦</a>
+        <a href="#packing">行李</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 2. 首頁主視覺 -->
+    <section class="hero" id="home">
+      <div class="hero-card">
+        <div class="hero-img-wrap gentle-float">
+          <img
+            src="東京改裝車展 JDM 公路旅行_2.png"
+            alt="Tokyo Auto Salon 2027 & JDM Roadtrip"
+            onerror="this.style.display='none'; document.getElementById('heroFallback').classList.add('show');"
+          />
+          <div id="heroFallback" class="hero-fallback">
+            <div style="font-size:2rem;margin-bottom:6px;">🖼️</div>
+            <h3 style="margin:0 0 6px;">找不到首頁主視覺圖片</h3>
+            <p style="margin:0;font-size:0.9rem;color:#665f58;">
+              請將圖片 <code>東京改裝車展 JDM 公路旅行_2.png</code> 放在與這個 HTML 檔案同一個資料夾，重新整理後就會完美顯示！
+            </p>
+          </div>
+        </div>
+
+        <span class="hero-kicker">TOKYO · CHIBA · YOKOHAMA</span>
+        <h1>
+          <span class="sub-title">Tokyo Auto SALON 2027 &amp; JDM Roadtrip</span>
+          Tokyo Auto SALON 2027 東京改裝車展之旅
+        </h1>
+        <p class="hero-date">2027.01.13（三）— 01.18（一）</p>
+
+        <div class="countdown-grid" aria-label="出發倒數計時">
+          <article class="countdown-card batch1">
+            <div class="countdown-head">
+              <span class="pill">第一批出發倒數</span>
+              <strong style="font-size:0.95rem;">俊賢、紹勤哥</strong>
+            </div>
+            <p class="countdown-meta">2027-01-13（三）12:50 起飛（CX450 TPE T1 → NRT T2）</p>
+            <div class="countdown-boxes">
+              <div class="countdown-box"><strong id="cd1-days">--</strong><span>天</span></div>
+              <div class="countdown-box"><strong id="cd1-hours">--</strong><span>時</span></div>
+              <div class="countdown-box"><strong id="cd1-mins">--</strong><span>分</span></div>
+              <div class="countdown-box"><strong id="cd1-secs">--</strong><span>秒</span></div>
+            </div>
+          </article>
+
+          <article class="countdown-card batch2">
+            <div class="countdown-head">
+              <span class="pill yellow">第二批出發倒數</span>
+              <strong style="font-size:0.95rem;">咖啡</strong>
+            </div>
+            <p class="countdown-meta">2027-01-14（四）14:25 起飛（CI108 TPE T2 → NRT T2）</p>
+            <div class="countdown-boxes">
+              <div class="countdown-box"><strong id="cd2-days">--</strong><span>天</span></div>
+              <div class="countdown-box"><strong id="cd2-hours">--</strong><span>時</span></div>
+              <div class="countdown-box"><strong id="cd2-mins">--</strong><span>分</span></div>
+              <div class="countdown-box"><strong id="cd2-secs">--</strong><span>秒</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 航班卡片 -->
+    <section id="flights">
+      <div class="section-head">
+        <div class="section-title">
+          <svg class="section-icon bob" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 27 L17 26 L26 12 L31 12 L26 26 L38 26 L42 19 L45 19 L43 28 L45 37 L42 37 L38 30 L26 30 L31 44 L26 44 L17 30 L6 30 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h2>航班資訊</h2>
+            <p class="sub">三人分兩批出發，成田機場 T2 會合！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card flight-card a">
+          <div class="flight-top">
+            <h3>第一批｜俊賢、紹勤哥</h3>
+            <span class="pill">國泰航空</span>
+          </div>
+          <div class="flight-meta">去程・1/13（三）</div>
+          <div class="route">
+            <div class="airport">TPE<small>桃園 T1<br>12:50</small></div>
+            <div class="plane-line"><span>✈ CX450 →</span></div>
+            <div class="airport" style="text-align:right;">NRT<small>成田 T2<br>16:50</small></div>
+          </div>
+          <div class="flight-meta">回程・1/17（日）</div>
+          <div class="route">
+            <div class="airport">NRT<small>成田 T2<br>15:30</small></div>
+            <div class="plane-line"><span>✈ CX451 →</span></div>
+            <div class="airport" style="text-align:right;">TPE<small>桃園 T1<br>18:35</small></div>
+          </div>
+        </article>
+
+        <article class="card flight-card b">
+          <div class="flight-top">
+            <h3>第二批｜咖啡<br><small style="font-size:0.78rem;color:#7A736B;">（可憐的咖啡被放鴿子變獨旅）</small></h3>
+            <span class="pill pink">中華航空</span>
+          </div>
+          <div class="flight-meta">去程・1/14（四）</div>
+          <div class="route">
+            <div class="airport">TPE<small>桃園 T2<br>14:25</small></div>
+            <div class="plane-line"><span>✈ CI108 →</span></div>
+            <div class="airport" style="text-align:right;">NRT<small>成田 T2<br>18:30</small></div>
+          </div>
+          <div class="flight-meta">回程・1/18（一）</div>
+          <div class="route">
+            <div class="airport">NRT<small>成田 T2<br>14:35</small></div>
+            <div class="plane-line"><span>✈ CI101 →</span></div>
+            <div class="airport" style="text-align:right;">TPE<small>桃園 T1<br>17:45</small></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. 天氣小站（重點升級：千葉／東京／橫濱 ＋ 體感溫度凸顯） -->
+    <section id="weather">
+      <div class="section-head">
+        <div class="section-title">
+          <svg class="section-icon bob" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="20" cy="20" r="9" fill="#F6D27A" stroke="#3E3A39" stroke-width="3" />
+            <path d="M18 35 H35 A7 7 0 0 0 35 21 A8 8 0 0 0 20 22 A6 6 0 0 0 18 35 Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+          <div>
+            <h2>日本天氣小站</h2>
+            <p class="sub">即時天氣與短期預報｜Open-Meteo 天氣資料</p>
+          </div>
+        </div>
+        <span class="pill green">自動更新</span>
+      </div>
+
+      <div class="card weather-card">
+        <div class="weather-tabs" role="tablist" aria-label="選擇天氣城市">
+          <button type="button" class="weather-city active" data-city="chiba">千葉</button>
+          <button type="button" class="weather-city" data-city="tokyo">東京</button>
+          <button type="button" class="weather-city" data-city="yokohama">橫濱</button>
+        </div>
+
+        <div id="weatherPanel">
+          <div class="weather-grid">
+            <div class="weather-tile">
+              <small>目前氣溫</small>
+              <strong id="wtemp">讀取中…</strong>
+              <span id="wdesc">正在取得天氣資料</span>
+            </div>
+            <div class="weather-tile feels-highlight">
+              <small>★ 體感溫度（重點參考）</small>
+              <strong id="wfeel">--</strong>
+              <span id="whum">濕度 --%</span>
+            </div>
+            <div class="weather-tile">
+              <small>降水機率</small>
+              <strong id="wrain">--</strong>
+              <span>目前時段</span>
+            </div>
+            <div class="weather-tile">
+              <small>風速</small>
+              <strong id="wwind">--</strong>
+              <span>公里／小時</span>
+            </div>
+          </div>
+
+          <p id="wstatus" class="weather-status">天氣資料載入中…</p>
+          <div id="wforecast" class="weather-days"></div>
+        </div>
+
+        <div class="note">
+          📌 <strong>防風保暖提醒：</strong>冬季海邊（千葉幕張、大黑 PA、海螢火蟲停車區）風速較強，實際「<strong>體感溫度</strong>」通常會比氣溫再低 <strong>2～4°C</strong>，建議攜帶防風保暖外套、發熱衣與手套。<br />
+          ⏳ 旅遊日期為 <strong>2027/1/13–1/18</strong>，當日期尚未進入 16 天短期預報範圍時會誠實標示「<strong>待預報</strong>」，絕不拿今天天氣冒充旅遊當天，建議出發前 7–10 天再次確認。
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 每日行程 -->
+    <section id="schedule">
+      <div class="section-head">
+        <div class="section-title">
+          <svg class="section-icon bob" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 31 L11 19 L28 19 L38 25 L43 27 L43 34 L6 34 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round" />
+            <circle cx="14" cy="34" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <circle cx="34" cy="34" r="5" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" />
+            <rect x="14" y="21" width="12" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2" />
+          </svg>
+          <div>
+            <h2>每日行程</h2>
+            <p class="sub">點擊上方日期膠囊切換時間軸</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="day-tabs" role="tablist" aria-label="選擇行程日期">
+        <button type="button" class="day-tab active" data-day="d13" role="tab" aria-selected="true"><strong>1/13</strong><small>星期三</small></button>
+        <button type="button" class="day-tab" data-day="d14" role="tab" aria-selected="false"><strong>1/14</strong><small>星期四</small></button>
+        <button type="button" class="day-tab" data-day="d15" role="tab" aria-selected="false"><strong>1/15</strong><small>星期五</small></button>
+        <button type="button" class="day-tab" data-day="d16" role="tab" aria-selected="false"><strong>1/16</strong><small>星期六</small></button>
+        <button type="button" class="day-tab" data-day="d17" role="tab" aria-selected="false"><strong>1/17</strong><small>星期日</small></button>
+        <button type="button" class="day-tab" data-day="d18" role="tab" aria-selected="false"><strong>1/18</strong><small>星期一</small></button>
+      </div>
+
+      <!-- 1/13 -->
+      <div id="d13" class="day-panel active" role="tabpanel">
+        <div class="day-summary"><strong>第一批抵達日本</strong>｜俊賢、紹勤哥先飛抵成田，前往千葉中央落腳。</div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">12:50</span>桃園機場出發 CX450</h3>
+            <p>國泰 CX450，桃園 T1 → 成田 T2，預計 16:50 抵達。</p>
+            <a class="maplink" data-map="Narita Airport Terminal 2" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag">✈️ 飛機</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">抵達後</span>前往千葉入住 APA Hotel Chibachuo Ekimae</h3>
+            <p>千葉中央站前飯店辦理 Check-in，晚上周邊自由覓食休息。</p>
+            <a class="maplink" data-map="APA Hotel Chibachuo Ekimae" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag">🚆 電車</span><span class="tag walk">🏨 入住</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 1/14 -->
+      <div id="d14" class="day-panel" role="tabpanel">
+        <div class="day-summary"><strong>咖啡抵達＆Liberty Walk 派對＆燒肉</strong>｜俊賢參加私人招待所活動。</div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">14:25</span>咖啡從桃園出發 CI108</h3>
+            <p>華航 CI108，桃園 T2 → 成田 T2，預計 18:30 抵達（可憐的咖啡被放鴿子變獨旅）。</p>
+            <a class="maplink" data-map="Narita Airport Terminal 2" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag">✈️ 飛機</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">18:00–20:00</span>60th ANNIVERSARY DIECAST PARTY - Liberty Walk <span class="must">必去</span></h3>
+            <p>俊賢私人招待所行程（リバティーウォーク）。18:00 開演、20:00 終宴；先着受付期間至 2026/12/12（土）まで。</p>
+            <div class="tags"><span class="tag walk">🎟️ 私人活動</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">20:30</span>燒肉放題 or 居酒屋</h3>
+            <p>黒毛和牛とホルモン酒場 Yaホ！ 富士見店。</p>
+            <a class="maplink" data-map="黒毛和牛とホルモン酒場 Yaホ！ 富士見店" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag food">🍖 晚餐</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">23:00</span>回 APA Hotel Chibachuo Ekimae</h3>
+            <p>千葉中央站前充電休息，迎接明日車展開幕。</p>
+            <a class="maplink" data-map="APA Hotel Chibachuo Ekimae" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🏨 回飯店</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 1/15 -->
+      <div id="d15" class="day-panel" role="tabpanel">
+        <div class="day-summary"><strong>Tokyo Auto Salon 開幕＋取車＋上野入住＋大黑 PA</strong>｜今日行程緊湊。</div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">08:00</span>起床、飯店早餐</h3>
+            <p>於 APA Hotel Chibachuo Ekimae 享用早餐。</p>
+            <a class="maplink" data-map="APA Hotel Chibachuo Ekimae" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🍳 早餐</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">10:00</span>千葉 JR 站附近閒晃</h3>
+            <p>千葉市區輕鬆逛逛。</p>
+            <a class="maplink" data-map="Chiba Station" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🚶 步行</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">14:00</span>Tokyo Auto Salon 2027 入場 <span class="must">必去</span></h3>
+            <p>幕張展覽館 Makuhari Messe。1/15（金）14:00–19:00，門票 4,000円（税込）。</p>
+            <a class="maplink" data-map="Makuhari Messe" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🏁 展覽</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">18:00</span>離場與紹勤哥會合、回 APA 取行李</h3>
+            <p>返回千葉中央站前領取寄放行李。</p>
+            <a class="maplink" data-map="APA Hotel Chibachuo Ekimae" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🚶 會合／取行李</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">18:30</span>Toyota Rent A Car 取車出發</h3>
+            <p>トヨタレンタカー 千葉駅中央店（Toyota Rent A Car - Chiba Sta. Chuo Shop）。</p>
+            <a class="maplink" data-map="Toyota Rent A Car Chiba Station Chuo Shop" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag car">🚗 取車</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">19:30</span>上野 Check in Okachimachi Urban Hotel</h3>
+            <p>千葉至上野車程約 1 小時，辦理入住放行李。</p>
+            <a class="maplink" data-map="Okachimachi Urban Hotel" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag car">🚗 自駕</span><span class="tag walk">🏨 入住</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">20:30</span>往大黑 PA <span class="must">必去／視開放狀況</span></h3>
+            <p>地址：15 Daikokufuto, Tsurumi Ward, Yokohama, Kanagawa 230-0054日本。<br />備案：海螢火蟲停車區（〒292-0008 Chiba, Kisarazu, Nakajima, 地先 海ほたる）。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="maplink" data-map="Daikoku Parking Area" target="_blank" rel="noopener" href="#">大黑 PA｜在 Google Maps 查看 ↗</a>
+              <a class="maplink" data-map="海ほたるパーキングエリア" target="_blank" rel="noopener" href="#">海螢火蟲｜在 Google Maps 查看 ↗</a>
+            </div>
+            <div class="tags"><span class="tag car">🚗 夜間自駕</span><span class="tag walk">📷 車聚／拍照</span></div>
+          </article>
+        </div>
+        <div class="note">
+          ⚠️ <strong>動線提醒：</strong>18:00 離場、18:30 取車、19:30 上野入住、20:30 再出發大黑 PA，行程偏緊。大黑 PA 偶有交通管制或提早封閉，請出發前確認即時開放狀況。
+        </div>
+      </div>
+
+      <!-- 1/16 -->
+      <div id="d16" class="day-panel" role="tabpanel">
+        <div class="day-summary"><strong>Tokyo Auto Salon 週六場＋滿油還車＋上野聚餐</strong>｜留意 19:00 還車期限。</div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">10:00</span>Tokyo Auto Salon 2027 入場 <span class="must">必去</span></h3>
+            <p>千葉幕張展覽館 Makuhari Messe。1/16（土）09:00–19:00，門票 3,000円（税込）。</p>
+            <a class="maplink" data-map="Makuhari Messe" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🏁 展覽</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">17:00</span>離開幕張展覽館</h3>
+            <p>自駕返回東京台東區準備加油還車。</p>
+            <a class="maplink" data-map="Makuhari Messe" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag car">🚗 自駕</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">18:30</span>apollostation 金杉SS｜滿油還車加油</h3>
+            <p>
+              首選：apollostation 金杉SS｜㈱かまや石油（打烊 19:00）<br />
+              地址：5 Chome-1-14 Negishi, Taito City, Tokyo 110-0003日本。<br />
+              <a class="maplink" data-map="apollostation 金杉SS 5 Chome-1-14 Negishi Taito City Tokyo" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            </p>
+            <p style="margin-top:10px;">
+              備案：COSMO 竜泉24SS（24 小時營業）<br />
+              地址：2 Chome-17-10 Ryusen, Taito City, Tokyo 110-0012日本。<br />
+              <a class="maplink" data-map="COSMO 竜泉24SS 2 Chome-17-10 Ryusen Taito City Tokyo" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            </p>
+            <div class="tags"><span class="tag car">⛽ 加油</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">19:00</span>Toyota Rent A Car 異地還車</h3>
+            <p>トヨタレンタカー 日暮里駅前店，辦理滿油還車手續。</p>
+            <a class="maplink" data-map="Toyota Rent A Car Nippori Ekimae" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag car">🚗 還車</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">20:00</span>晚餐 Osusumeya Ueno（居酒屋 おすすめ屋 上野店）</h3>
+            <p>與 Alex 哥和嫂子在上野會合聚餐！</p>
+            <a class="maplink" data-map="居酒屋 おすすめ屋 上野店" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag food">🍻 晚餐</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">23:00</span>回 Okachimachi Urban Hotel</h3>
+            <p>返回上野御徒町休息。</p>
+            <a class="maplink" data-map="Okachimachi Urban Hotel" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🏨 回飯店</span></div>
+          </article>
+        </div>
+        <div class="note">
+          ⚠️ <strong>還車緩衝提醒：</strong>17:00 離開幕張展覽館、18:30 加油、19:00 還車，遇到週末傍晚車多可能偏趕；建議預留緩衝，並提前確認租車公司指定加油方式。
+        </div>
+      </div>
+
+      <!-- 1/17 -->
+      <div id="d17" class="day-panel" role="tabpanel">
+        <div class="day-summary"><strong>明治神宮外苑銀杏林＆第一批返台＆咖啡獨旅啟動</strong></div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">07:00</span>明治神宮外苑銀杏林</h3>
+            <p>清晨散步拍照。備註：1 月非銀杏季（葉片多已掉落），實際景觀請以現場為準。</p>
+            <a class="maplink" data-map="Meiji Jingu Gaien Ginkgo Avenue" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🚶 散步／拍照</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">13:30</span>可憐的咖啡被獨旅放飛自由行</h3>
+            <p>第一批準備前往機場，咖啡正式開啟東京獨旅模式！</p>
+            <div class="tags"><span class="tag food">☕ 獨旅模式</span><span class="tag walk">🗼 自由行</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">15:30</span>第一批搭 CX451 返台</h3>
+            <p>國泰 CX451，成田 T2 → 桃園 T1，預計 18:35 抵達。</p>
+            <a class="maplink" data-map="Narita Airport Terminal 2" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag">✈️ 俊賢、紹勤哥返台</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">晚間</span>咖啡續住 Okachimachi Urban Hotel</h3>
+            <p>享受東京最後一晚。</p>
+            <a class="maplink" data-map="Okachimachi Urban Hotel" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag walk">🏨 住宿</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 1/18 -->
+      <div id="d18" class="day-panel" role="tabpanel">
+        <div class="day-summary"><strong>第二批（咖啡）獨旅結束・平安返台</strong></div>
+        <div class="timeline">
+          <article class="event">
+            <h3><span class="time">上午</span>退房、前往成田機場 NRT T2</h3>
+            <p>整理戰利品與行李，預留充足報到時間。</p>
+            <a class="maplink" data-map="Narita Airport Terminal 2" target="_blank" rel="noopener" href="#">在 Google Maps 查看 ↗</a>
+            <div class="tags"><span class="tag">🚆 電車</span></div>
+          </article>
+          <article class="event">
+            <h3><span class="time">14:35</span>華航 CI101 起飛</h3>
+            <p>成田 T2 → 桃園 T1，預計 17:45 抵達，圓滿歸賦！</p>
+            <div class="tags"><span class="tag">✈️ 咖啡返台</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 住宿資訊卡片 -->
+    <section id="stays">
+      <div class="section-head">
+        <div class="section-title">
+          <svg class="section-icon bob" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M22 6 H26 L27 14 H21 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" />
+            <path d="M19 28 H29 L35 42 H29 L24 35 L19 42 H13 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="17" y="23" width="14" height="6" rx="2" fill="#F7EEDB" stroke="#3E3A39" stroke-width="2.5" />
+            <path d="M20 14 H28 L29 23 H19 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5" />
+          </svg>
+          <div>
+            <h2>住宿資訊</h2>
+            <p class="sub">前段住千葉中央，後段住上野御徒町</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card stay">
+          <span class="pill">千葉｜1/13–1/15</span>
+          <h3>APA Hotel Chibachuo Ekimae</h3>
+          <p style="margin:4px 0;">アパホテル〈千葉中央駅前〉・千葉中央站前</p>
+          <div>
+            <span class="people">第一批：俊賢、紹勤哥｜1/13（三）–1/15（五）</span><br />
+            <span class="people">第二批：咖啡｜1/14（四）–1/15（五）</span>
+          </div>
+          <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=APA+Hotel+Chibachuo+Ekimae">在 Google Maps 查看 ↗</a>
+        </article>
+
+        <article class="card stay" style="background-color:#FFF7F4;">
+          <span class="pill pink">上野御徒町｜1/15–1/18</span>
+          <h3>Okachimachi Urban Hotel</h3>
+          <p style="margin:4px 0;">御徒町アーバンホテル・上野御徒町</p>
+          <div>
+            <span class="people">第一批：俊賢、紹勤哥｜1/15（五）–1/17（日）</span><br />
+            <span class="people">第二批：咖啡｜1/15（五）–1/18（一）</span>
+          </div>
+          <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Okachimachi+Urban+Hotel">在 Google Maps 查看 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. 出發前待辦清單（支援 localStorage 與進度條） -->
+    <section id="todos">
+      <div class="section-head">
+        <div>
+          <h2>☑️ 出發前待辦清單</h2>
+          <p class="sub">勾選狀態自動儲存在目前裝置的瀏覽器，重新整理不遺失！</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="progress"><i id="todoProgress"></i></div>
+        <div id="todoCount" class="sub" style="font-weight:700;">完成 0 / 12 項</div>
+        <div class="todo-grid" id="todoList">
+          <label class="check"><input type="checkbox" data-key="todo_0" /><span>確認 Liberty Walk DIECAST PARTY 報名與入場資訊（至 2026/12/12）</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_1" /><span>購買 Tokyo Auto Salon 1/15（4,000円）、1/16（3,000円）門票</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_2" /><span>確認兩間飯店訂房姓名、日期與入住人數</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_3" /><span>確認 1/15 千葉站中央店取車及 1/16 日暮里站前店異地還車預約</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_4" /><span>申請台灣駕照日文譯本</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_5" /><span>確認 apollostation 金杉SS 營業時間與滿油還車規定</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_6" /><span>確認 COSMO 竜泉24SS 備案加油服務</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_7" /><span>出發前確認大黑 PA 開放及車聚狀況</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_8" /><span>確認海螢火蟲停車區備案及路線</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_9" /><span>確認 1/14 晚餐（Yaホ！）與 1/16 Osusumeya 上野店訂位</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_10" /><span>填寫 Visit Japan Web、準備 eSIM、交通卡與日圓現金</span></label>
+          <label class="check"><input type="checkbox" data-key="todo_11" /><span>出發前再次確認航班、航廈與行李規定</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 行李清單（支援 localStorage 與進度條） -->
+    <section id="packing">
+      <div class="section-head">
+        <div>
+          <h2>🧳 行李清單</h2>
+          <p class="sub">依冬季東京防風、看展與自駕需求分類，勾選狀態同樣會自動儲存！</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="progress"><i id="packProgress"></i></div>
+        <div id="packCount" class="sub" style="font-weight:700;">完成 0 / 19 項</div>
+      </div>
+
+      <div class="grid-2" id="packList">
+        <div class="card">
+          <h3 style="margin:0 0 10px;">📄 重要物品</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" data-key="pack_0" /><span>護照（效期滿 6 個月以上）</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_1" /><span>機票／訂房憑證</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_2" /><span>信用卡、日圓現金</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_3" /><span>台灣駕照正本 ＋ 日文譯本</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_4" /><span>旅遊保險資料</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🔌 3C 與攝影</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" data-key="pack_5" /><span>手機、充電器、行動電源</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_6" /><span>相機、鏡頭、電池、記憶卡</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_7" /><span>USB 充電線、日本轉接頭</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_8" /><span>eSIM／網路設定完成</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🧥 衣物用品（防風保暖）</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" data-key="pack_9" /><span>防風保暖外套、發熱衣</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_10" /><span>長袖上衣、長褲、替換襪子</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_11" /><span>好走的鞋子（逛車展必備）</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_12" /><span>圍巾、手套、口罩（海邊大黑 PA 防風）</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_13" /><span>個人盥洗與常備藥品</span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px;">🏁 看展／自駕</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" data-key="pack_14" /><span>Tokyo Auto Salon 門票／電子憑證</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_15" /><span>相機背帶、備用電池</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_16" /><span>車用手機架／車充線</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_17" /><span>租車預約資料與導航準備</span></label>
+            <label class="check"><input type="checkbox" data-key="pack_18" /><span>折疊購物袋、戰利品空間</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ✦ TOKYO AUTO SALON 2027 &amp; JDM ROADTRIP · 2027.01.13 — 01.18 ✦<br />
+    把喜歡的車、風景和美食都裝進回憶裡。
+  </footer>
+
+  <script>
+    (function () {
+      // 1. 雙出發倒數計時（天 / 時 / 分 / 秒，每秒更新並補零）
+      const targets = [
+        { prefix: 'cd1', date: new Date('2027-01-13T12:50:00+08:00') },
+        { prefix: 'cd2', date: new Date('2027-01-14T14:25:00+08:00') },
+      ];
+      const pad2 = (n) => String(n).padStart(2, '0');
+
+      function updateCountdowns() {
+        const nowMs = Date.now();
+        targets.forEach(({ prefix, date }) => {
+          const diff = Math.max(0, date.getTime() - nowMs);
+          const totalSec = Math.floor(diff / 1000);
+          const days = Math.floor(totalSec / 86400);
+          const hours = Math.floor((totalSec % 86400) / 3600);
+          const mins = Math.floor((totalSec % 3600) / 60);
+          const secs = totalSec % 60;
+
+          document.getElementById(`${prefix}-days`).textContent = pad2(days);
+          document.getElementById(`${prefix}-hours`).textContent = pad2(hours);
+          document.getElementById(`${prefix}-mins`).textContent = pad2(mins);
+          document.getElementById(`${prefix}-secs`).textContent = pad2(secs);
+        });
+      }
+      updateCountdowns();
+      setInterval(updateCountdowns, 1000);
+
+      // 2. 每日行程切換（帶彈跳效果）
+      const dayTabs = [...document.querySelectorAll('.day-tab')];
+      const dayPanels = [...document.querySelectorAll('.day-panel')];
+      dayTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          dayTabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          dayPanels.forEach((p) => {
+            const show = p.id === tab.dataset.day;
+            p.classList.toggle('active', show);
+          });
+        });
+      });
+
+      // 3. 清單 localStorage 自動儲存與進度條（待辦 + 行李皆支援）
+      function setupChecklist(containerSelector, progressId, countId) {
+        const checks = [...document.querySelectorAll(`${containerSelector} input[type="checkbox"]`)];
+        const progressEl = document.getElementById(progressId);
+        const countEl = document.getElementById(countId);
+
+        function update() {
+          const done = checks.filter((c) => c.checked).length;
+          const total = checks.length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          progressEl.style.width = `${pct}%`;
+          countEl.textContent = `完成 ${done} / ${total} 項（${pct}%）`;
+        }
+
+        checks.forEach((cb) => {
+          const key = `tas2027_${cb.dataset.key}`;
+          try {
+            cb.checked = localStorage.getItem(key) === '1';
+          } catch {}
+          cb.addEventListener('change', () => {
+            try {
+              localStorage.setItem(key, cb.checked ? '1' : '0');
+            } catch {}
+            update();
+          });
+        });
+
+        update();
+      }
+
+      setupChecklist('#todoList', 'todoProgress', 'todoCount');
+      setupChecklist('#packList', 'packProgress', 'packCount');
+
+      // 4. 天氣小站（千葉 / 東京 / 橫濱 ＋ 體感溫度凸顯）
+      const cities = {
+        chiba: { name: '千葉', lat: 35.6074, lon: 140.1065 },
+        tokyo: { name: '東京', lat: 35.6762, lon: 139.6503 },
+        yokohama: { name: '橫濱', lat: 35.4437, lon: 139.6380 },
+      };
+
+      const weatherCodes = {
+        0: '晴朗',
+        1: '大致晴朗',
+        2: '局部多雲',
+        3: '陰天',
+        45: '有霧',
+        48: '霧凇',
+        51: '毛毛雨',
+        53: '毛毛雨',
+        55: '較強毛毛雨',
+        61: '小雨',
+        63: '中雨',
+        65: '大雨',
+        71: '小雪',
+        73: '中雪',
+        75: '大雪',
+        80: '陣雨',
+        81: '較強陣雨',
+        82: '強陣雨',
+        95: '雷雨',
+        96: '雷雨伴冰雹',
+        99: '強雷雨伴冰雹',
+      };
+
+      async function loadWeather(cityKey) {
+        const c = cities[cityKey];
+        const panel = document.getElementById('weatherPanel');
+        document.querySelectorAll('.weather-city').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.city === cityKey);
+        });
+
+        // 切換城市時觸發輕微彈跳
+        panel.classList.remove('bounce-refresh');
+        void panel.offsetWidth;
+        panel.classList.add('bounce-refresh');
+
+        document.getElementById('wtemp').textContent = '讀取中…';
+        document.getElementById('wdesc').textContent = `正在取得${c.name}資料`;
+        document.getElementById('wstatus').textContent = `正在連線 Open-Meteo 取得 ${c.name} 即時天氣…`;
+
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max&forecast_days=16&timezone=Asia%2FTokyo`;
+
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('Network error');
+          const d = await res.json();
+          const v = d.current;
+
+          document.getElementById('wtemp').textContent = `${Math.round(v.temperature_2m)}°C`;
+          document.getElementById('wdesc').textContent = weatherCodes[v.weather_code] || '天氣狀況';
+          document.getElementById('wfeel').textContent = `${Math.round(v.apparent_temperature)}°C`;
+          document.getElementById('whum').textContent = `相對濕度 ${v.relative_humidity_2m ?? '--'}%`;
+
+          const hi = d.hourly.time.indexOf(`${v.time.slice(0, 13)}:00`);
+          document.getElementById('wrain').textContent = `${hi >= 0 ? (d.hourly.precipitation_probability[hi] ?? '--') : '--'}%`;
+          document.getElementById('wwind').textContent = Math.round(v.wind_speed_10m);
+
+          const tripDates = [
+            '2027-01-13',
+            '2027-01-14',
+            '2027-01-15',
+            '2027-01-16',
+            '2027-01-17',
+            '2027-01-18',
+          ];
+          const box = document.getElementById('wforecast');
+          box.innerHTML = '';
+          let matched = 0;
+
+          tripDates.forEach((dateStr) => {
+            const idx = d.daily.time.indexOf(dateStr);
+            const tile = document.createElement('div');
+            tile.className = 'weather-day';
+            const shortDate = dateStr.slice(5).replace('-', '/');
+
+            if (idx >= 0) {
+              matched++;
+              const tMin = Math.round(d.daily.temperature_2m_min[idx]);
+              const tMax = Math.round(d.daily.temperature_2m_max[idx]);
+              const fMin = Math.round(d.daily.apparent_temperature_min[idx]);
+              const fMax = Math.round(d.daily.apparent_temperature_max[idx]);
+              const rain = d.daily.precipitation_probability_max[idx] ?? '--';
+              tile.innerHTML = `
+                <div class="w-date">${shortDate}</div>
+                <b>${weatherCodes[d.daily.weather_code[idx]] || '天氣'}</b>
+                <span>氣溫 ${tMin}°～${tMax}°</span>
+                <div class="w-feels">體感 ${fMin}°～${fMax}°</div>
+                <span>降雨 ${rain}%</span>
+              `;
+            } else {
+              tile.innerHTML = `
+                <div class="w-date">${shortDate}</div>
+                <b>待預報</b>
+                <span>氣溫 --</span>
+                <span>體感 --</span>
+                <span>降雨 --</span>
+              `;
+            }
+            box.appendChild(tile);
+          });
+
+          document.getElementById('wstatus').textContent =
+            `${c.name}目前天氣已更新（日本時間 ${v.time.replace('T', ' ')}）。` +
+            (matched ? `已涵蓋 ${matched} 天旅程預報。` : '目前預報尚未涵蓋 2027/1/13–1/18，旅程日期預報待開放。');
+        } catch {
+          document.getElementById('wtemp').textContent = '無法取得';
+          document.getElementById('wdesc').textContent = '請稍後重試';
+          document.getElementById('wfeel').textContent = '--';
+          document.getElementById('whum').textContent = '濕度 --%';
+          document.getElementById('wrain').textContent = '--';
+          document.getElementById('wwind').textContent = '--';
+          document.getElementById('wstatus').textContent = '天氣服務暫時無法連線，請確認網路後重新整理。';
+          document.getElementById('wforecast').innerHTML = '';
+        }
+      }
+
+      document.querySelectorAll('.weather-city').forEach((btn) => {
+        btn.addEventListener('click', () => loadWeather(btn.dataset.city));
+      });
+
+      loadWeather('chiba');
+
+      // 5. 統一產生 Google Maps 搜尋連結
+      function mapLink(query) {
+        return `https://maps.google.com/?q=${encodeURIComponent(query)}`;
+      }
+      document.querySelectorAll('a.maplink[data-map]').forEach((el) => {
+        el.href = mapLink(el.dataset.map);
+      });
+    })();
+  </script>
+</body>
+</html>
